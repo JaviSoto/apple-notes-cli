@@ -97,10 +97,7 @@ impl OsascriptBackend {
 
     fn run_osascript(&self, osascript_args: &[&str], stdin: &str) -> anyhow::Result<String> {
         if std::env::var_os("APPLE_NOTES_DEBUG_SCRIPT").is_some() {
-            eprintln!(
-                "DEBUG apple-notes: running osascript {:?} with stdin:\n{}\n---",
-                osascript_args, stdin
-            );
+            eprintln!("DEBUG apple-notes: running osascript {:?}", osascript_args);
         }
 
         let mut cmd = Command::new(osascript_bin());
@@ -144,8 +141,8 @@ impl OsascriptBackend {
     ) -> anyhow::Result<()> {
         if std::env::var_os("APPLE_NOTES_DEBUG_SCRIPT").is_some() {
             eprintln!(
-                "DEBUG apple-notes: streaming osascript {:?} with stdin:\n{}\n---",
-                osascript_args, stdin
+                "DEBUG apple-notes: streaming osascript {:?}",
+                osascript_args
             );
         }
 
